@@ -1,7 +1,5 @@
 ### Hi, I'm huxulm 👋
 
-Chemical engineer turned software engineer. I build web apps, backend services and small developer tools.
-
 #### Projects
 
 - **[sofars](https://github.com/astro-xao/sofars)** — Pure Rust implementation of the IAU SOFA library · [@astro-xao](https://github.com/astro-xao)
