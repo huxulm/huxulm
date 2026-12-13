@@ -32,6 +32,93 @@ test('computeStreaks calculates current streak with today grace, longest streak,
   assert.deepEqual(res.weeklyTotals, [12]);
 });
 
+test('computeStreaks slices 7-day weeks from the trailing end so 366 days yield 52 full weeks without partial cliff', () => {
+  const days = Array.from({ length: 366 }, (_, i) => {
+    const d = new Date(Date.UTC(2025, 11, 13 + i));
+    const iso = d.toISOString().slice(0, 10);
+    return { date: iso, contributionCount: i >= 359 ? 5 : 1 };
+  });
+  const res = computeStreaks(days, days[days.length - 1].date);
+  assert.equal(res.weeklyTotals.length, 52);
+  // Last 7 days (indices 359..365) each have 5 commits => trailing full week = 35
+  assert.equal(res.weeklyTotals[51], 35);
+});
+
+test('computeStreaks only applies today-grace when the last calendar entry equals cutoff date', () => {
+  // Simulates 18:00Z (+08:00 local is 2026-12-13, while UTC calendar ends at 2026-12-12 with 0 commits)
+  const days = [
+    { date: '2026-12-10', contributionCount: 3 },
+    { date: '2026-12-11', contributionCount: 2 },
+    { date: '2026-12-12', contributionCount: 0 },
+  ];
+  const res = computeStreaks(days, '2026-12-13');
+  assert.equal(res.currentStreak, 0);
+});
+
+test('fetchGitHubStats does not re-query contributionsCollection on subsequent repository pages', async () => {
+  let overviewCalls = 0;
+  let repoPageCalls = 0;
+  const mockFetch = async (_url, init) => {
+    const body = JSON.parse(init.body);
+    if (body.query.includes('contributionsCollection')) {
+      overviewCalls += 1;
+      return {
+        ok: true,
+        json: async () => ({
+          data: {
+            user: {
+              id: 'U_1',
+              repositories: {
+                totalCount: 2,
+                pageInfo: { hasNextPage: true, endCursor: 'CUR_1' },
+                nodes: [
+                  { nameWithOwner: 'huxulm/a', stargazerCount: 1, isFork: false, languages: { edges: [] } },
+                ],
+              },
+              contributionsCollection: {
+                totalCommitContributions: 1,
+                restrictedContributionsCount: 0,
+                totalPullRequestContributions: 0,
+                totalIssueContributions: 0,
+                contributionCalendar: { weeks: [] },
+                commitContributionsByRepository: [],
+              },
+            },
+          },
+        }),
+      };
+    }
+    if (body.query.includes('UserReposPage')) {
+      repoPageCalls += 1;
+      return {
+        ok: true,
+        json: async () => ({
+          data: {
+            user: {
+              repositories: {
+                pageInfo: { hasNextPage: false, endCursor: null },
+                nodes: [
+                  { nameWithOwner: 'huxulm/b', stargazerCount: 2, isFork: false, languages: { edges: [] } },
+                ],
+              },
+            },
+          },
+        }),
+      };
+    }
+    return { ok: true, json: async () => ({ data: { repository: null } }) };
+  };
+
+  const stats = await fetchGitHubStats(
+    { username: 'huxulm', timezone: '+08:00', includeRepos: [], excludeLanguages: [], topLanguages: 8 },
+    'fake-token',
+    mockFetch,
+  );
+  assert.equal(overviewCalls, 1);
+  assert.equal(repoPageCalls, 1);
+  assert.equal(stats.totalStars, 3);
+});
+
 test('computeStreaks returns zero streaks for empty calendar', () => {
   const res = computeStreaks([], '2026-12-07');
   assert.equal(res.currentStreak, 0);

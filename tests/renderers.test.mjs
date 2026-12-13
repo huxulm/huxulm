@@ -133,6 +133,19 @@ test('renderActivityCard preserves multi-tier contrast when a single peak outlie
   assert.match(svg, new RegExp(`rx="2\\.5" fill="${ramp[4]}"`, 'i'));
 });
 
+test('renderLanguagesCard clamps to at most 8 languages so rows never overflow the 175px frame', () => {
+  const tenLangs = Array.from({ length: 10 }, (_, i) => ({
+    name: `Lang${i + 1}`,
+    color: '#0284C7',
+    bytes: (10 - i) * 1000,
+    percent: 10,
+  }));
+  const svg = renderLanguagesCard({ ...sampleStats, languages: tenLangs }, 'light');
+  assert.match(svg, /Lang8/);
+  assert.doesNotMatch(svg, /Lang9/);
+  assert.doesNotMatch(svg, /Lang10/);
+});
+
 test('all renderers handle zero-data stats gracefully without NaN or Infinity', () => {
   for (const theme of ['light', 'dark']) {
     const profileSvg = renderProfileCard(emptyStats, theme);

@@ -12,7 +12,7 @@ export function renderLanguagesCard(stats, themeName = 'light') {
   const height = 175;
   const padX = 24;
   const barW = width - padX * 2;
-  const languages = Array.isArray(stats.languages) ? stats.languages : [];
+  const languages = Array.isArray(stats.languages) ? stats.languages.slice(0, 8) : [];
 
   const meta =
     languages.length > 0

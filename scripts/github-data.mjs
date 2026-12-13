@@ -45,7 +45,7 @@ export function computeStreaks(calendarDays, todayIso) {
 
   let currentStreak = 0;
   let idx = upToToday.length - 1;
-  if (idx >= 0 && upToToday[idx].contributionCount === 0) {
+  if (idx >= 0 && upToToday[idx].date === cutoff && upToToday[idx].contributionCount === 0) {
     idx -= 1;
   }
   while (idx >= 0 && upToToday[idx].contributionCount > 0) {
@@ -54,9 +54,16 @@ export function computeStreaks(calendarDays, todayIso) {
   }
 
   const weeklyTotals = [];
-  for (let i = 0; i < sorted.length; i += 7) {
-    const slice = sorted.slice(i, i + 7);
-    weeklyTotals.push(slice.reduce((sum, d) => sum + (d.contributionCount || 0), 0));
+  if (sorted.length < 7) {
+    weeklyTotals.push(sorted.reduce((sum, d) => sum + (d.contributionCount || 0), 0));
+  } else {
+    // Slice full 7-day blocks backward from the trailing edge so the latest week is never a 1-2 day cliff
+    const fullWeeks = Math.min(52, Math.floor(sorted.length / 7));
+    const startIdx = sorted.length - fullWeeks * 7;
+    for (let i = startIdx; i < sorted.length; i += 7) {
+      const slice = sorted.slice(i, i + 7);
+      weeklyTotals.push(slice.reduce((sum, d) => sum + (d.contributionCount || 0), 0));
+    }
   }
 
   return { currentStreak, longestStreak, weeklyTotals };
@@ -226,6 +233,27 @@ query UserOverview($login: String!, $from: DateTime!, $to: DateTime!, $after: St
 }
 `;
 
+const USER_REPOS_PAGE_QUERY = `
+query UserReposPage($login: String!, $after: String!) {
+  user(login: $login) {
+    repositories(first: 100, after: $after, ownerAffiliations: OWNER, isFork: false, orderBy: { field: UPDATED_AT, direction: DESC }) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        nameWithOwner
+        stargazerCount
+        isFork
+        languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+          edges {
+            size
+            node { name color }
+          }
+        }
+      }
+    }
+  }
+}
+`;
+
 const REPO_DETAIL_AND_COMMITS_QUERY = `
 query RepoDetailAndCommits($owner: String!, $name: String!, $authorId: ID!, $since: GitTimestamp!) {
   repository(owner: $owner, name: $name) {
@@ -265,30 +293,43 @@ export async function fetchGitHubStats(config, token, fetchImpl = fetch) {
   const toIso = now.toISOString();
 
   const ownedRepos = [];
-  let user = null;
-  let after = null;
+  const overviewPayload = await graphqlRequest(
+    USER_OVERVIEW_QUERY,
+    { login: config.username, from: fromIso, to: toIso, after: null },
+    token,
+    fetchImpl,
+  );
+  if (overviewPayload.errors?.length && !overviewPayload.data?.user) {
+    throw new Error(
+      `GitHub GraphQL error: ${overviewPayload.errors.map((e) => e.message).join('; ')}`,
+    );
+  }
+  const user = overviewPayload.data?.user;
+  if (!user) {
+    throw new Error(`GitHub user "${config.username}" not found`);
+  }
+  for (const node of user.repositories?.nodes || []) {
+    const normalized = normalizeRepoNode(node);
+    if (normalized) ownedRepos.push(normalized);
+  }
 
-  for (let page = 0; page < 3; page += 1) {
-    const payload = await graphqlRequest(
-      USER_OVERVIEW_QUERY,
-      { login: config.username, from: fromIso, to: toIso, after },
+  let hasNextPage = Boolean(user.repositories?.pageInfo?.hasNextPage);
+  let after = user.repositories?.pageInfo?.endCursor || null;
+  for (let page = 1; page < 5 && hasNextPage && after; page += 1) {
+    const pagePayload = await graphqlRequest(
+      USER_REPOS_PAGE_QUERY,
+      { login: config.username, after },
       token,
       fetchImpl,
     );
-    if (payload.errors?.length && !payload.data?.user) {
-      throw new Error(`GitHub GraphQL error: ${payload.errors.map((e) => e.message).join('; ')}`);
-    }
-    const current = payload.data?.user;
-    if (!current) {
-      throw new Error(`GitHub user "${config.username}" not found`);
-    }
-    if (!user) user = current;
-    for (const node of current.repositories?.nodes || []) {
+    const repoConn = pagePayload.data?.user?.repositories;
+    if (!repoConn) break;
+    for (const node of repoConn.nodes || []) {
       const normalized = normalizeRepoNode(node);
       if (normalized) ownedRepos.push(normalized);
     }
-    if (!current.repositories?.pageInfo?.hasNextPage) break;
-    after = current.repositories.pageInfo.endCursor;
+    hasNextPage = Boolean(repoConn.pageInfo?.hasNextPage);
+    after = repoConn.pageInfo?.endCursor || null;
   }
 
   const cc = user.contributionsCollection || {};
