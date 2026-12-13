@@ -82,8 +82,8 @@ export function renderProfileCard(stats, themeName = 'light') {
   const weekly = Array.isArray(stats.weeklyTotals) ? stats.weeklyTotals : [];
   const sparkX = padX;
   const sparkW = width - padX * 2;
-  const sparkTop = 180;
-  const sparkBottom = 212;
+  const sparkTop = 183;
+  const sparkBottom = 215;
   const sparkH = sparkBottom - sparkTop;
   const maxWeek = weekly.length > 0 ? Math.max(...weekly) : 0;
 

@@ -9,12 +9,14 @@ import {
 
 const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-function pickCellColor(count, maxCount, ramp) {
+function pickCellColor(count, maxCount, nonPeakMax, ramp) {
   if (!count || count <= 0 || maxCount <= 0) return ramp[0];
   if (count === maxCount) return ramp[4];
-  const ratio = count / maxCount;
-  if (ratio < 0.34) return ramp[1];
-  if (ratio < 0.67) return ramp[2];
+  if (nonPeakMax <= 1) return ramp[1];
+  if (nonPeakMax === 2) return count === 1 ? ramp[1] : ramp[2];
+  const ratio = Math.log1p(count) / Math.log1p(nonPeakMax);
+  if (ratio < 0.48) return ramp[1];
+  if (ratio < 0.78) return ramp[2];
   return ramp[3];
 }
 
@@ -38,6 +40,13 @@ export function renderActivityCard(stats, themeName = 'light') {
       : Array.from({ length: 7 }, () => Array(24).fill(0));
   const maxCount = Number(activity.maxCount) || 0;
   const totalCommits = Number(activity.totalCommits) || 0;
+  let nonPeakMax = 0;
+  for (let d = 0; d < 7; d += 1) {
+    for (let h = 0; h < 24; h += 1) {
+      const c = Number(matrix[d]?.[h]) || 0;
+      if (c > nonPeakMax && c < maxCount) nonPeakMax = c;
+    }
+  }
 
   const gridX = 62;
   const gridY = 64;
@@ -66,7 +75,7 @@ export function renderActivityCard(stats, themeName = 'light') {
     const cells = Array.from({ length: 24 }, (_, h) => {
       const count = Number(matrix[d]?.[h]) || 0;
       const cx = gridX + h * (cellW + gapX);
-      const fill = pickCellColor(count, maxCount, theme.ramp);
+      const fill = pickCellColor(count, maxCount, nonPeakMax, theme.ramp);
       const stroke = count === 0 ? ` stroke="${theme.cellStroke}" stroke-width="0.6"` : '';
       return `<rect x="${cx.toFixed(1)}" y="${ry}" width="${cellW}" height="${cellH}" rx="2.5" fill="${fill}"${stroke} />`;
     }).join('');
