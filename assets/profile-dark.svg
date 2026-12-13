@@ -21,13 +21,13 @@
     <g>
       <rect x="156.7" y="48" width="126.7" height="48" rx="6" fill="#161B22" stroke="#262C36" stroke-width="1" />
       <text x="167.7" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.7" fill="#8B949E">COMMITS (1Y)</text>
-      <text x="167.7" y="86" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#38BDF8">468</text>
+      <text x="167.7" y="86" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#38BDF8">472</text>
       
     </g>
     <g>
       <rect x="293.3" y="48" width="126.7" height="48" rx="6" fill="#161B22" stroke="#262C36" stroke-width="1" />
       <text x="304.3" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.7" fill="#8B949E">PULL REQUESTS</text>
-      <text x="304.3" y="86" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#E6EDF3">11</text>
+      <text x="304.3" y="86" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#E6EDF3">12</text>
       
     </g>
     <g>
@@ -45,7 +45,7 @@
     <g>
       <rect x="293.3" y="104" width="126.7" height="48" rx="6" fill="#161B22" stroke="#262C36" stroke-width="1" />
       <text x="304.3" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.7" fill="#8B949E">REPOSITORIES</text>
-      <text x="304.3" y="142" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#E6EDF3">65</text>
+      <text x="304.3" y="142" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#E6EDF3">50</text>
       
     </g>
   <g>
@@ -53,8 +53,8 @@
     <text x="420" y="172" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" fill="#8B949E">peak 107/wk</text>
     
       <line x1="20" y1="215" x2="420" y2="215" stroke="#21262D" stroke-width="1" />
-      <path d="M 20.0 215 L 20.0 213.0 L 27.8 212.7 L 35.7 212.0 L 43.5 212.0 L 51.4 212.7 L 59.2 212.0 L 67.1 213.0 L 74.9 210.4 L 82.7 212.7 L 90.6 213.0 L 98.4 186.0 L 106.3 213.0 L 114.1 213.0 L 122.0 213.0 L 129.8 213.0 L 137.6 212.7 L 145.5 212.7 L 153.3 212.5 L 161.2 213.0 L 169.0 213.0 L 176.9 212.0 L 184.7 213.0 L 192.5 209.3 L 200.4 207.2 L 208.2 213.0 L 216.1 212.7 L 223.9 213.0 L 231.8 213.0 L 239.6 213.0 L 247.5 213.0 L 255.3 213.0 L 263.1 213.0 L 271.0 213.0 L 278.8 213.0 L 286.7 213.0 L 294.5 210.1 L 302.4 212.5 L 310.2 212.7 L 318.0 213.0 L 325.9 213.0 L 333.7 213.0 L 341.6 213.0 L 349.4 213.0 L 357.3 212.7 L 365.1 198.9 L 372.9 213.0 L 380.8 185.0 L 388.6 205.9 L 396.5 208.3 L 404.3 212.7 L 412.2 189.7 L 420.0 209.3 L 420.0 215 Z" fill="url(#meridian-spark-dark)" />
-      <polyline points="20.0,213.0 27.8,212.7 35.7,212.0 43.5,212.0 51.4,212.7 59.2,212.0 67.1,213.0 74.9,210.4 82.7,212.7 90.6,213.0 98.4,186.0 106.3,213.0 114.1,213.0 122.0,213.0 129.8,213.0 137.6,212.7 145.5,212.7 153.3,212.5 161.2,213.0 169.0,213.0 176.9,212.0 184.7,213.0 192.5,209.3 200.4,207.2 208.2,213.0 216.1,212.7 223.9,213.0 231.8,213.0 239.6,213.0 247.5,213.0 255.3,213.0 263.1,213.0 271.0,213.0 278.8,213.0 286.7,213.0 294.5,210.1 302.4,212.5 310.2,212.7 318.0,213.0 325.9,213.0 333.7,213.0 341.6,213.0 349.4,213.0 357.3,212.7 365.1,198.9 372.9,213.0 380.8,185.0 388.6,205.9 396.5,208.3 404.3,212.7 412.2,189.7 420.0,209.3" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M 20.0 215 L 20.0 213.0 L 27.8 212.7 L 35.7 212.0 L 43.5 212.0 L 51.4 212.7 L 59.2 212.0 L 67.1 213.0 L 74.9 210.4 L 82.7 212.7 L 90.6 213.0 L 98.4 186.0 L 106.3 213.0 L 114.1 213.0 L 122.0 213.0 L 129.8 213.0 L 137.6 212.7 L 145.5 212.7 L 153.3 212.5 L 161.2 213.0 L 169.0 213.0 L 176.9 212.0 L 184.7 213.0 L 192.5 209.3 L 200.4 207.2 L 208.2 213.0 L 216.1 212.7 L 223.9 213.0 L 231.8 213.0 L 239.6 213.0 L 247.5 213.0 L 255.3 213.0 L 263.1 213.0 L 271.0 213.0 L 278.8 213.0 L 286.7 213.0 L 294.5 210.4 L 302.4 212.2 L 310.2 212.7 L 318.0 213.0 L 325.9 213.0 L 333.7 213.0 L 341.6 213.0 L 349.4 213.0 L 357.3 212.7 L 365.1 198.9 L 372.9 213.0 L 380.8 185.0 L 388.6 205.9 L 396.5 208.3 L 404.3 212.7 L 412.2 189.7 L 420.0 208.0 L 420.0 215 Z" fill="url(#meridian-spark-dark)" />
+      <polyline points="20.0,213.0 27.8,212.7 35.7,212.0 43.5,212.0 51.4,212.7 59.2,212.0 67.1,213.0 74.9,210.4 82.7,212.7 90.6,213.0 98.4,186.0 106.3,213.0 114.1,213.0 122.0,213.0 129.8,213.0 137.6,212.7 145.5,212.7 153.3,212.5 161.2,213.0 169.0,213.0 176.9,212.0 184.7,213.0 192.5,209.3 200.4,207.2 208.2,213.0 216.1,212.7 223.9,213.0 231.8,213.0 239.6,213.0 247.5,213.0 255.3,213.0 263.1,213.0 271.0,213.0 278.8,213.0 286.7,213.0 294.5,210.4 302.4,212.2 310.2,212.7 318.0,213.0 325.9,213.0 333.7,213.0 341.6,213.0 349.4,213.0 357.3,212.7 365.1,198.9 372.9,213.0 380.8,185.0 388.6,205.9 396.5,208.3 404.3,212.7 412.2,189.7 420.0,208.0" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
       <circle cx="380.8" cy="185.0" r="5" fill="#F59E0B" fill-opacity="0.22" />
       <circle cx="380.8" cy="185.0" r="2.4" fill="#F59E0B" />
   </g>
