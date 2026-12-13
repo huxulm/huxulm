@@ -1,0 +1,14 @@
+{
+  "username": "huxulm",
+  "timezone": "+08:00",
+  "includeRepos": [
+    "meridian-astro/sofars",
+    "meridian-astro/astrolandscape"
+  ],
+  "excludeLanguages": [
+    "HTML",
+    "CSS",
+    "SVG"
+  ],
+  "topLanguages": 8
+}
