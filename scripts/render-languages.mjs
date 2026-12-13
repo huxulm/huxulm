@@ -72,8 +72,8 @@ export function renderLanguagesCard(stats, themeName = 'light') {
       const x = isRight ? col2X : padX;
       const y = legendStartY + row * rowPitch;
       const pct = Number(lang.percent) || 0;
-      const trackX = x + 178;
-      const trackW = 132;
+      const trackX = x + 132;
+      const trackW = 176;
       const fillW = Math.max(2, (trackW * pct) / maxPct);
 
       return `

@@ -106,6 +106,33 @@ test('renderActivityCard renders 840x220 SVG with peak highlight and UTC+08 labe
   }
 });
 
+test('renderActivityCard preserves multi-tier contrast when a single peak outlier dominates', () => {
+  const outlierMatrix = Array.from({ length: 7 }, () => Array(24).fill(0));
+  outlierMatrix[0][9] = 1;
+  outlierMatrix[1][10] = 3;
+  outlierMatrix[2][14] = 8;
+  outlierMatrix[3][18] = 69; // huge outlier peak
+
+  const outlierStats = {
+    ...sampleStats,
+    activity: {
+      matrix: outlierMatrix,
+      maxCount: 69,
+      totalCommits: 81,
+      peakHour: 18,
+      peakDayIndex: 3,
+    },
+  };
+
+  const svg = renderActivityCard(outlierStats, 'dark');
+  const ramp = THEMES.dark.ramp;
+  // Heatmap cells use rx="2.5" (legend swatches use rx="2")
+  assert.match(svg, new RegExp(`rx="2\\.5" fill="${ramp[1]}"`, 'i'));
+  assert.match(svg, new RegExp(`rx="2\\.5" fill="${ramp[2]}"`, 'i'));
+  assert.match(svg, new RegExp(`rx="2\\.5" fill="${ramp[3]}"`, 'i'));
+  assert.match(svg, new RegExp(`rx="2\\.5" fill="${ramp[4]}"`, 'i'));
+});
+
 test('all renderers handle zero-data stats gracefully without NaN or Infinity', () => {
   for (const theme of ['light', 'dark']) {
     const profileSvg = renderProfileCard(emptyStats, theme);
