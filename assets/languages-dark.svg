@@ -9,7 +9,7 @@
   </g>
   
   <g clip-path="url(#lang-bar-clip-dark)">
-    <rect x="24.0" y="50" width="313.7" height="10" fill="#3178c6" /><rect x="337.7" y="50" width="197.2" height="10" fill="#f1e05a" stroke="#0D1117" stroke-width="1.2" /><rect x="534.9" y="50" width="160.5" height="10" fill="#dea584" stroke="#0D1117" stroke-width="1.2" /><rect x="695.4" y="50" width="54.6" height="10" fill="#00B4AB" stroke="#0D1117" stroke-width="1.2" /><rect x="750.0" y="50" width="27.7" height="10" fill="#3572A5" stroke="#0D1117" stroke-width="1.2" /><rect x="777.7" y="50" width="20.4" height="10" fill="#00ADD8" stroke="#0D1117" stroke-width="1.2" /><rect x="798.1" y="50" width="9.8" height="10" fill="#ff3e00" stroke="#0D1117" stroke-width="1.2" /><rect x="807.9" y="50" width="8.1" height="10" fill="#ff5a03" stroke="#0D1117" stroke-width="1.2" />
+    <rect x="24.0" y="50" width="310.9" height="10" fill="#3178c6" /><rect x="334.9" y="50" width="205.9" height="10" fill="#f1e05a" stroke="#0D1117" stroke-width="1.2" /><rect x="540.9" y="50" width="157.1" height="10" fill="#dea584" stroke="#0D1117" stroke-width="1.2" /><rect x="698.0" y="50" width="52.9" height="10" fill="#00B4AB" stroke="#0D1117" stroke-width="1.2" /><rect x="750.9" y="50" width="26.9" height="10" fill="#3572A5" stroke="#0D1117" stroke-width="1.2" /><rect x="777.7" y="50" width="20.3" height="10" fill="#00ADD8" stroke="#0D1117" stroke-width="1.2" /><rect x="798.1" y="50" width="9.8" height="10" fill="#ff3e00" stroke="#0D1117" stroke-width="1.2" /><rect x="807.9" y="50" width="8.1" height="10" fill="#ff5a03" stroke="#0D1117" stroke-width="1.2" />
   </g>
   <g><line x1="24.0" y1="63" x2="24.0" y2="66" stroke="#6E7681" stroke-width="1" stroke-opacity="0.55" /><line x1="222.0" y1="63" x2="222.0" y2="66" stroke="#6E7681" stroke-width="1" stroke-opacity="0.55" /><line x1="420.0" y1="63" x2="420.0" y2="66" stroke="#6E7681" stroke-width="1" stroke-opacity="0.55" /><line x1="618.0" y1="63" x2="618.0" y2="66" stroke="#6E7681" stroke-width="1" stroke-opacity="0.55" /><line x1="816.0" y1="63" x2="816.0" y2="66" stroke="#6E7681" stroke-width="1" stroke-opacity="0.55" /></g>
   <line x1="420" y1="74" x2="420" y2="150" stroke="#21262D" stroke-width="1" />
@@ -19,41 +19,41 @@
         <text x="41" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#E6EDF3">TypeScript</text>
         <rect x="156" y="79.5" width="176" height="5" rx="2.5" fill="#161B22" />
         <rect x="156" y="79.5" width="176.0" height="5" rx="2.5" fill="#3178c6" fill-opacity="0.88" />
-        <text x="398" y="86" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#8B949E">38.5%</text>
+        <text x="398" y="86" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#8B949E">38.2%</text>
       </g>
       <g>
         <circle cx="29" cy="102" r="4" fill="#f1e05a" />
         <text x="41" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#E6EDF3">JavaScript</text>
         <rect x="156" y="99.5" width="176" height="5" rx="2.5" fill="#161B22" />
-        <rect x="156" y="99.5" width="110.6" height="5" rx="2.5" fill="#f1e05a" fill-opacity="0.88" />
-        <text x="398" y="106" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#8B949E">24.2%</text>
+        <rect x="156" y="99.5" width="116.6" height="5" rx="2.5" fill="#f1e05a" fill-opacity="0.88" />
+        <text x="398" y="106" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#8B949E">25.3%</text>
       </g>
       <g>
         <circle cx="29" cy="122" r="4" fill="#dea584" />
         <text x="41" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#E6EDF3">Rust</text>
         <rect x="156" y="119.5" width="176" height="5" rx="2.5" fill="#161B22" />
-        <rect x="156" y="119.5" width="90.1" height="5" rx="2.5" fill="#dea584" fill-opacity="0.88" />
-        <text x="398" y="126" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#8B949E">19.7%</text>
+        <rect x="156" y="119.5" width="88.9" height="5" rx="2.5" fill="#dea584" fill-opacity="0.88" />
+        <text x="398" y="126" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#8B949E">19.3%</text>
       </g>
       <g>
         <circle cx="29" cy="142" r="4" fill="#00B4AB" />
         <text x="41" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#E6EDF3">Dart</text>
         <rect x="156" y="139.5" width="176" height="5" rx="2.5" fill="#161B22" />
-        <rect x="156" y="139.5" width="30.6" height="5" rx="2.5" fill="#00B4AB" fill-opacity="0.88" />
-        <text x="398" y="146" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#8B949E">6.7%</text>
+        <rect x="156" y="139.5" width="29.9" height="5" rx="2.5" fill="#00B4AB" fill-opacity="0.88" />
+        <text x="398" y="146" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#8B949E">6.5%</text>
       </g>
       <g>
         <circle cx="447" cy="82" r="4" fill="#3572A5" />
         <text x="459" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#E6EDF3">Python</text>
         <rect x="574" y="79.5" width="176" height="5" rx="2.5" fill="#161B22" />
-        <rect x="574" y="79.5" width="15.5" height="5" rx="2.5" fill="#3572A5" fill-opacity="0.88" />
-        <text x="816" y="86" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#8B949E">3.4%</text>
+        <rect x="574" y="79.5" width="15.2" height="5" rx="2.5" fill="#3572A5" fill-opacity="0.88" />
+        <text x="816" y="86" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#8B949E">3.3%</text>
       </g>
       <g>
         <circle cx="447" cy="102" r="4" fill="#00ADD8" />
         <text x="459" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#E6EDF3">Go</text>
         <rect x="574" y="99.5" width="176" height="5" rx="2.5" fill="#161B22" />
-        <rect x="574" y="99.5" width="11.4" height="5" rx="2.5" fill="#00ADD8" fill-opacity="0.88" />
+        <rect x="574" y="99.5" width="11.5" height="5" rx="2.5" fill="#00ADD8" fill-opacity="0.88" />
         <text x="816" y="106" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#8B949E">2.5%</text>
       </g>
       <g>
